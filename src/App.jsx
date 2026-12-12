@@ -459,34 +459,17 @@ function App() {
               key={certificate.number}
               whileHover={{ y: -7 }}
             >
-              <a
-                className="certificate-preview"
-                href={certificate.image}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Open ${certificate.title} certificate`}
-              >
-                <img
+              <div className="certificate-preview"><img
                   src={certificate.image}
                   alt={`${certificate.title} certificate`}
                   loading="lazy"
-                />
-              </a>
+                /></div>
 
               <div className="certificate-details">
                 <span className="certificate-label">CERTIFICATION {certificate.number}</span>
                 <h3>{certificate.title}</h3>
                 <p>{certificate.organization}</p>
                 <span className="certificate-date">{certificate.date}</span>
-
-                <a
-                  href={certificate.image}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="certificate-button"
-                >
-                  View Certificate ↗
-                </a>
               </div>
             </motion.div>
           ))}
