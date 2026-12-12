@@ -121,7 +121,6 @@ function CursorSwarm() {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const [selectedCertificate, setSelectedCertificate] = useState(null);
 
   const skills = ["C++", "Python", "HTML", "CSS", "JavaScript", "AWS"];
 
@@ -212,22 +211,6 @@ function App() {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = selectedCertificate ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [selectedCertificate]);
-
-  useEffect(() => {
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") setSelectedCertificate(null);
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
   const handleContactSubmit = (event) => {
@@ -476,17 +459,19 @@ function App() {
               key={certificate.number}
               whileHover={{ y: -7 }}
             >
-              <button
+              <a
                 className="certificate-preview"
-                onClick={() => setSelectedCertificate(certificate)}
-                aria-label={`View ${certificate.title} certificate`}
+                href={certificate.image}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open ${certificate.title} certificate`}
               >
                 <img
                   src={certificate.image}
                   alt={`${certificate.title} certificate`}
                   loading="lazy"
                 />
-              </button>
+              </a>
 
               <div className="certificate-details">
                 <span className="certificate-label">CERTIFICATION {certificate.number}</span>
@@ -494,56 +479,19 @@ function App() {
                 <p>{certificate.organization}</p>
                 <span className="certificate-date">{certificate.date}</span>
 
-                <button
+                <a
+                  href={certificate.image}
+                  target="_blank"
+                  rel="noreferrer"
                   className="certificate-button"
-                  onClick={() => setSelectedCertificate(certificate)}
                 >
                   View Certificate ↗
-                </button>
+                </a>
               </div>
             </motion.div>
           ))}
         </div>
       </section>
-
-      {/* CERTIFICATE POPUP */}
-
-      {selectedCertificate && (
-        <div
-          className="certificate-modal"
-          onClick={() => setSelectedCertificate(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Certificate preview"
-        >
-          <button
-            className="certificate-close"
-            onClick={() => setSelectedCertificate(null)}
-            aria-label="Close certificate"
-          >
-            ×
-          </button>
-
-          <div
-            className="certificate-modal-content"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <img
-              src={selectedCertificate.image}
-              alt={`${selectedCertificate.title} certificate`}
-            />
-
-            <a
-              href={selectedCertificate.image}
-              target="_blank"
-              rel="noreferrer"
-              className="certificate-button"
-            >
-              Open Original Image ↗
-            </a>
-          </div>
-        </div>
-      )}
 
       <section id="contact" className="section contact-section">
         <p className="section-label">06 / GET IN TOUCH</p>
